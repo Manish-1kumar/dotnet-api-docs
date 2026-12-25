@@ -767,7 +767,10 @@ protected override IEnumerable<Task> GetScheduledTasks()
 
 This event provides a mechanism to prevent exception escalation policy (which, by default, terminates the process) from triggering.
 
-To make it easier for developers to write asynchronous code based on tasks, unobserved exceptions raise the <xref:System.Threading.Tasks.TaskScheduler.UnobservedTaskException> exception, but the process does not terminate by default. Instead, the exception is handled by the runtime after the event is raised, regardless of whether an event handler observes the exception.
+To make it easier for developers to write asynchronous code based on tasks, unobserved exceptions raise the <xref:System.Threading.Tasks.TaskScheduler.UnobservedTaskException> event, but the process does not terminate by default. Instead, the exception is handled by the runtime after the event is raised, regardless of whether an event handler observes the exception.
+
+> [!NOTE]
+> The `<ThrowUnobservedTaskExceptions>` configuration element is only supported in .NET Framework 4.5 and later (via `app.config` or `machine.config`) to opt back into terminating the process on unobserved task exceptions. It is not supported in .NET Core or .NET 5 and later, where unobserved task exceptions do not terminate the process.
 
  ]]></format>
         </remarks>
