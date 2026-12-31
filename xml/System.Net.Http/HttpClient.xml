@@ -445,7 +445,7 @@ The specified `handler` will be disposed of by calling [HttpClient.Dispose](xref
 This static property determines the default proxy that all <xref:System.Net.Http.HttpClient> instances use if no proxy is set explicitly in the <xref:System.Net.Http.HttpMessageHandler> passed through its constructor.
 
 The default instance returned by this property will initialize following a different set of rules depending on your platform:
-* **For Windows:** Reads proxy configuration from environment variables or, if those are not defined, from the user's proxy settings.
+* **For Windows:** Reads proxy configuration from environment variables or, if those are not defined, from the user's proxy settings. Automatic updates to the user's proxy settings rely on Windows registry change notifications for `Software\Microsoft\Windows\CurrentVersion\Internet Settings`. In packaged apps (such as UWP or packaged WinUI apps) with registry virtualization enabled, those notifications aren't received, so proxy changes made after the app starts won't take effect unless registry write virtualization is disabled (for example, with `<desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>` in the package manifest).
 
 * **For macOS:** Reads proxy configuration from environment variables or, if those are not defined, from the system's proxy settings.
 
